@@ -1,16 +1,26 @@
 [package]
 name = "rune-desktop"
 description = "What the desktop toolkits on the Rune UI framework share: the app shell, widget state, icons and tests"
-version.workspace = true
-edition.workspace = true
+version = "0.1.0"
+edition = "2024"
 license = "MIT"
-rust-version.workspace = true
+rust-version = "1.99"
+repository = "https://github.com/hanthor/rune-desktop"
 
 [features]
-# Has the compositor put the window back too. Needs patches/rune-window-session.patch in Rune.
+# Has the compositor put the window back too. Needs patches/rune-window-session.patch of
+# hanthor/rune-adwaita in Rune.
 window-session = []
 
 [dependencies]
 roxmltree = "0.21"
-rune = { workspace = true }
-rune-dbus = { workspace = true }
+# Rune has no releases yet: every Rune line must share this one rev.
+rune = { git = "https://github.com/anomalyco/rune", rev = "fe9b5cfd5409a32d66958d3ecad4645197ae2c75" }
+rune-dbus = { git = "https://github.com/anomalyco/rune", rev = "fe9b5cfd5409a32d66958d3ecad4645197ae2c75" }
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
